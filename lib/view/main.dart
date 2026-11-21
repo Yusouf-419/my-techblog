@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:techblog/view/SplashScreen.dart';
 import 'package:techblog/my-colors.dart';
 import 'package:flutter/services.dart';
@@ -7,17 +9,19 @@ import 'package:flutter/services.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,              // نوار بالا شفاف
-      statusBarIconBrightness: Brightness.light,        // آیکون‌های بالا مشکی
-      systemNavigationBarColor: Colors.transparent,    // نوار پایین شفاف
-      systemNavigationBarIconBrightness: Brightness.dark, // آیکون‌های پایین مشکی
+      statusBarColor: Color(0xFF2196F3),
+      systemNavigationBarColor: Color(0xFF2196F3),
+      systemNavigationBarDividerColor: Color(0xFF2196F3),
+
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarIconBrightness: Brightness.light,
+
       systemNavigationBarContrastEnforced: false,
     ),
   );
+
   runApp(const MyApp());
 }
 

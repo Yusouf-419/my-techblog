@@ -1,5 +1,5 @@
-import 'package:flutter/Material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:techblog/gen/assets.gen.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:techblog/view/mainScreen.dart';
@@ -12,11 +12,12 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  
   @override
   void initState() {
     Future.delayed(Duration(seconds: 3)).then((value) {
-      Navigator.of(context).pushReplacement(CupertinoPageRoute(builder: (context) => MainScreen()));
+      Navigator.of(
+        context,
+      ).pushReplacement(CupertinoPageRoute(builder: (context) => MainScreen()));
     });
 
     super.initState();

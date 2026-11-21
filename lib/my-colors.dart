@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class SolidColors {
   Color primeryColor = Color.fromARGB(255, 68, 4, 87);
@@ -20,25 +20,22 @@ class GradiantColors {
   List<Color> bottomNav = [
     Color.fromARGB(255, 25, 0, 94),
     Color.fromARGB(255, 68, 4, 87),
-  ];  List<Color> bottomNavbg = [
-  Color.fromARGB(255, 255, 255, 255),
-    Color.fromARGB(0, 255, 255, 255),
-
   ];
-    List<Color> tags = [
+  List<Color> bottomNavbg = [
+    Color.fromARGB(255, 255, 255, 255),
+    Color.fromARGB(0, 255, 255, 255),
+  ];
+  List<Color> tags = [
     Color.fromARGB(255, 0, 0, 0),
     Color.fromARGB(255, 63, 63, 63),
-  ];  List<Color> blogpost = [
+  ];
+  List<Color> blogpost = [
     Color.fromARGB(255, 0, 0, 0),
     Color.fromARGB(0, 0, 0, 0),
-    
   ];
-      List<Color> posterCoverGradiant = [
+  List<Color> posterCoverGradiant = [
     Color.fromARGB(0, 0, 0, 0),
     Color.fromARGB(195, 72, 20, 88),
     Color.fromARGB(255, 25, 0, 94),
-
   ];
-  
-
 }

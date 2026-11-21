@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:techblog/gen/assets.gen.dart';
 import 'package:techblog/my-colors.dart';
 import 'package:techblog/view/homeScreen.dart';
@@ -23,20 +23,23 @@ class MainScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               Icon(Icons.menu),
-              
+
               Image(
                 image: Assets.images.logo.provider(),
-                
+
                 height: size.height / 13.6,
               ),
-          
 
               Icon(Icons.search),
             ],
           ),
         ),
 
-        body: Homescreen(themeData: themeData, size: size, bodyMargin: bodyMargin)
+        body: Homescreen(
+          themeData: themeData,
+          size: size,
+          bodyMargin: bodyMargin,
+        ),
       ),
     );
   }

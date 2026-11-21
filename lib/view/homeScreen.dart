@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'package:techblog/Models/data_models.dart';
 import 'package:techblog/Models/fake_data.dart';
 import 'package:techblog/gen/assets.gen.dart';
