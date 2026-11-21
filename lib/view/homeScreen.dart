@@ -50,7 +50,11 @@ class Homescreen extends StatelessWidget {
               ),
 
               //listViewBlogList
-              ListViewBlogList(size: size, bodyMargin: bodyMargin, themeData: themeData),
+              ListViewBlogList(
+                size: size,
+                bodyMargin: bodyMargin,
+                themeData: themeData,
+              ),
 
               SizedBox(height: 30),
 
@@ -73,10 +77,57 @@ class Homescreen extends StatelessWidget {
                 ),
               ),
 
-              ListView.builder(itemBuilder: itemBuilder)
+              ListViewPodCastList(
+                size: size,
+                bodyMargin: bodyMargin,
+                themeData: themeData,
+              ),
+               SizedBox(height: 50,),
             ],
           ),
+          
         ),
+
+       
+
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            height: size.height / 10,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: GradiantColors().bottomNavbg,
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+              ),
+            ),
+            child: Padding(
+              padding: EdgeInsets.only(right: bodyMargin, left: bodyMargin, bottom: 5),
+              child: Container(
+                height: size.height / 8,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  gradient: LinearGradient(
+                    colors: GradiantColors().bottomNav,
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ImageIcon(Assets.icons.icon.provider(),color: SolidColors().statusBar,size: 35,),
+                    ImageIcon(Assets.icons.w.provider(),color: SolidColors().statusBar, size: 35,),
+                    ImageIcon(Assets.icons.user.provider(),color: SolidColors().statusBar, size: 35,)
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        
       ],
     );
   }
@@ -119,22 +170,16 @@ class ListViewBlogList extends StatelessWidget {
                         Container(
                           width: size.width / 1.8,
                           height: size.height / 4.2,
-    
+
                           decoration: BoxDecoration(
                             image: DecorationImage(
-                              image: NetworkImage(
-                                blogList[index].imageUrl,
-                              ),
+                              image: NetworkImage(blogList[index].imageUrl),
                               fit: BoxFit.cover,
                             ),
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(20),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(20)),
                           ),
                           foregroundDecoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(20),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(20)),
                             gradient: LinearGradient(
                               colors: GradiantColors().blogpost,
                               begin: Alignment.bottomCenter,
@@ -147,14 +192,13 @@ class ListViewBlogList extends StatelessWidget {
                           right: 0,
                           left: 0,
                           child: Row(
-                            mainAxisAlignment:
-                                MainAxisAlignment.spaceAround,
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               Text(
                                 blogList[index].writer,
                                 style: themeData.headlineSmall,
                               ),
-    
+
                               Row(
                                 children: [
                                   Text(
@@ -222,12 +266,7 @@ class HashTagList extends StatelessWidget {
         itemCount: listHastag.length,
         itemBuilder: (context, index) {
           return Padding(
-            padding: EdgeInsets.fromLTRB(
-              5,
-              0,
-              index == 0 ? bodyMargin : 15,
-              0,
-            ),
+            padding: EdgeInsets.fromLTRB(5, 0, index == 0 ? bodyMargin : 15, 0),
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -237,7 +276,7 @@ class HashTagList extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.all(Radius.circular(16)),
               ),
-    
+
               height: 60,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
@@ -286,11 +325,11 @@ class HomePagePoster extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(25)),
               image: DecorationImage(
-                image: AssetImage(HomepagePoster['imageUrl']),
+                image: AssetImage(homepagePoster['imageUrl']),
                 fit: BoxFit.cover,
               ),
             ),
-    
+
             foregroundDecoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(25)),
               gradient: LinearGradient(
@@ -313,16 +352,16 @@ class HomePagePoster extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Text(
-                    HomepagePoster['writer'] +
+                    homepagePoster['writer'] +
                         // ignore: prefer_interpolation_to_compose_strings
                         " - " +
-                        HomepagePoster['date'],
+                        homepagePoster['date'],
                     style: themeData.headlineSmall,
                   ),
                   Row(
                     children: [
                       Text(
-                        HomepagePoster['view'],
+                        homepagePoster['view'],
                         style: TextTheme.of(context).headlineSmall,
                       ),
                       SizedBox(width: 3),
@@ -336,10 +375,7 @@ class HomePagePoster extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 10),
-              Text(
-                HomepagePoster["title"],
-                style: themeData.headlineMedium,
-              ),
+              Text(homepagePoster["title"], style: themeData.headlineMedium),
             ],
           ),
         ),
@@ -348,4 +384,60 @@ class HomePagePoster extends StatelessWidget {
   }
 }
 
+class ListViewPodCastList extends StatelessWidget {
+  const ListViewPodCastList({
+    super.key,
+    required this.size,
+    required this.bodyMargin,
+    required this.themeData,
+  });
+  final dynamic size;
+  final double bodyMargin;
+  final dynamic themeData;
 
+  @override
+  Widget build(BuildContext context) {
+    var themeData = Theme.of(context).textTheme;
+    return SizedBox(
+      height: size.height / 3,
+
+      child: ListView.builder(
+        physics: BouncingScrollPhysics(),
+        scrollDirection: Axis.horizontal,
+        itemCount: podcastList.length,
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              8,
+              index == 0 ? bodyMargin : 16,
+              0,
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: size.width / 1.8,
+                  height: size.height / 4.4,
+
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(podcastList[index].imageUrl),
+                      fit: BoxFit.cover,
+                    ),
+                    borderRadius: BorderRadius.all(Radius.circular(20)),
+                  ),
+                ),
+                SizedBox(height: 10),
+
+                Text(
+                  podcastList[index].namePodcats,
+                  style: themeData.bodyLarge,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

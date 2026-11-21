@@ -20,6 +20,10 @@ class GradiantColors {
   List<Color> bottomNav = [
     Color.fromARGB(255, 25, 0, 94),
     Color.fromARGB(255, 68, 4, 87),
+  ];  List<Color> bottomNavbg = [
+  Color.fromARGB(255, 255, 255, 255),
+    Color.fromARGB(0, 255, 255, 255),
+
   ];
     List<Color> tags = [
     Color.fromARGB(255, 0, 0, 0),

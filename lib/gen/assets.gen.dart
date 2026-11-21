@@ -39,6 +39,23 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/3ecbaa26b35d48dab0dd29c9807b67ef.png
+  AssetGenImage get a3ecbaa26b35d48dab0dd29c9807b67ef =>
+      const AssetGenImage('assets/images/3ecbaa26b35d48dab0dd29c9807b67ef.png');
+
+  /// File path: assets/images/Mapping-Metaverse02.png
+  AssetGenImage get mappingMetaverse02 =>
+      const AssetGenImage('assets/images/Mapping-Metaverse02.png');
+
+  /// File path: assets/images/Moonray-the-First-Bitcoin-Metaverse-Game-on-Stacks-Raises-3.5M.png
+  AssetGenImage
+  get moonrayTheFirstBitcoinMetaverseGameOnStacksRaises35M => const AssetGenImage(
+    'assets/images/Moonray-the-First-Bitcoin-Metaverse-Game-on-Stacks-Raises-3.5M.png',
+  );
+
+  /// File path: assets/images/arze.png
+  AssetGenImage get arze => const AssetGenImage('assets/images/arze.png');
+
   /// File path: assets/images/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
 
@@ -46,8 +63,20 @@ class $AssetsImagesGen {
   AssetGenImage get posterImage =>
       const AssetGenImage('assets/images/posterImage.png');
 
+  /// File path: assets/images/shutterstock_1982607317.png
+  AssetGenImage get shutterstock1982607317 =>
+      const AssetGenImage('assets/images/shutterstock_1982607317.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [logo, posterImage];
+  List<AssetGenImage> get values => [
+    a3ecbaa26b35d48dab0dd29c9807b67ef,
+    mappingMetaverse02,
+    moonrayTheFirstBitcoinMetaverseGameOnStacksRaises35M,
+    arze,
+    logo,
+    posterImage,
+    shutterstock1982607317,
+  ];
 }
 
 abstract final class Assets {

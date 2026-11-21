@@ -11,7 +11,7 @@ class BlogList {
   String imageUrl;
   String title;
   String writer;
-  String WriterImageUrl;
+  String writerImageUrl;
   String data;
   String contect;
   String views;
@@ -21,14 +21,14 @@ class BlogList {
     required this.imageUrl,
     required this.title,
     required this.writer,
-    required this.WriterImageUrl,
+    required this.writerImageUrl,
     required this.data,
     required this.contect,
     required this.views,
   });
 }
 
-Map HomepagePoster = {
+Map homepagePoster = {
   "imageUrl": Assets.images.posterImage.path,
   "writer": "ملیکا عزیزی",
   "date": "یک روزپیش",

@@ -2,8 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:techblog/view/SplashScreen.dart';
 import 'package:techblog/my-colors.dart';
+import 'package:flutter/services.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,              // نوار بالا شفاف
+      statusBarIconBrightness: Brightness.light,        // آیکون‌های بالا مشکی
+      systemNavigationBarColor: Colors.transparent,    // نوار پایین شفاف
+      systemNavigationBarIconBrightness: Brightness.dark, // آیکون‌های پایین مشکی
+      systemNavigationBarContrastEnforced: false,
+    ),
+  );
   runApp(const MyApp());
 }
 
@@ -29,12 +43,13 @@ class MyApp extends StatelessWidget {
             fontWeight: FontWeight.w700,
             fontSize: 18,
             color: SolidColors().titleText,
-          ) ,
+          ),
           headlineLarge: TextStyle(
             fontWeight: FontWeight.w300,
             fontSize: 16,
             color: SolidColors().titleText,
-          ),    bodySmall: TextStyle(
+          ),
+          bodySmall: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16,
             color: SolidColors().colorTitle,
@@ -42,9 +57,13 @@ class MyApp extends StatelessWidget {
           bodyMedium: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 16,
-            color: SolidColors().textTitle
-          )
-         
+            color: SolidColors().textTitle,
+          ),
+          bodyLarge: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 18,
+            color: SolidColors().textTitle,
+          ),
         ),
       ),
       debugShowCheckedModeBanner: false,
