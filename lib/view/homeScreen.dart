@@ -5,134 +5,77 @@ import 'package:techblog/Models/fake_data.dart';
 import 'package:techblog/gen/assets.gen.dart';
 import 'package:techblog/my-colors.dart';
 import 'package:techblog/my_strigs.dart';
+import 'package:techblog/view/myComponent.dart';
 
 class Homescreen extends StatelessWidget {
   final dynamic themeData;
   final dynamic size;
-  final double bodyMargin;
+  final double bodeyMargin;
   const Homescreen({
     super.key,
     required this.themeData,
     required this.size,
-    required this.bodyMargin,
+    required this.bodeyMargin,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
-          child: Column(
-            children: [
-              //homepagePoster---
-              HomePagePoster(size: size, themeData: themeData),
+    return SingleChildScrollView(
+      physics: BouncingScrollPhysics(),
+      child: Column(
+        children: [
+          //homepagePoster---
+          HomePagePoster(size: size, themeData: themeData),
 
-              SizedBox(height: 25),
-              //hashtagList
-              HashTagList(bodyMargin: bodyMargin, themeData: themeData),
+          SizedBox(height: 25),
+          //hashtagList
+          HashTagList(bodyMargin: bodeyMargin, themeData: themeData),
 
-              SizedBox(height: 45),
+          SizedBox(height: 45),
 
-              //titleBlogpost
-              Padding(
-                padding: EdgeInsets.only(right: bodyMargin),
-                child: Row(
-                  children: [
-                    ImageIcon(
-                      Assets.icons.write.provider(),
-                      color: SolidColors().colorTitle,
-                      size: 25,
-                    ),
-                    SizedBox(width: 10),
-                    Text(MyStrigs.viewHotestBlog, style: themeData.bodySmall),
-                  ],
-                ),
-              ),
-
-              //listViewBlogList
-              ListViewBlogList(
-                size: size,
-                bodyMargin: bodyMargin,
-                themeData: themeData,
-              ),
-
-              SizedBox(height: 30),
-
-              //titlepodcastpost
-              Padding(
-                padding: EdgeInsets.only(right: bodyMargin),
-                child: Row(
-                  children: [
-                    ImageIcon(
-                      Assets.icons.voice.provider(),
-                      color: SolidColors().colorTitle,
-                      size: 25,
-                    ),
-                    SizedBox(width: 10),
-                    Text(
-                      MyStrigs.viewHotestPodcast,
-                      style: themeData.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
-
-              ListViewPodCastList(
-                size: size,
-                bodyMargin: bodyMargin,
-                themeData: themeData,
-              ),
-               SizedBox(height: 50,),
-            ],
-          ),
-          
-        ),
-
-       
-
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: Container(
-            height: size.height / 10,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: GradiantColors().bottomNavbg,
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-              ),
-            ),
-            child: Padding(
-              padding: EdgeInsets.only(right: bodyMargin, left: bodyMargin, bottom: 5),
-              child: Container(
-                height: size.height / 8,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  gradient: LinearGradient(
-                    colors: GradiantColors().bottomNav,
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    ImageIcon(Assets.icons.icon.provider(),color: SolidColors().statusBar,size: 35,),
-                    ImageIcon(Assets.icons.w.provider(),color: SolidColors().statusBar, size: 35,),
-                    ImageIcon(Assets.icons.user.provider(),color: SolidColors().statusBar, size: 35,)
-                  ],
-                ),
-              ),
+          //titleBlogpost
+          Padding(
+            padding:  EdgeInsets.only(right: bodeyMargin),
+            child: TitleBlog(
+              bodyMargin: bodeyMargin,
+              themeData: themeData,
+              imageIcon: Assets.icons.write.provider(),
+              matne: MyStrigs.viewHotestBlog,
             ),
           ),
-        ),
-        
-      ],
+
+          //listViewBlogList
+          ListViewBlogList(
+            size: size,
+            bodyMargin: bodeyMargin,
+            themeData: themeData,
+          ),
+
+          SizedBox(height: 30),
+
+          //titlepodcastpost
+          Padding(
+            padding:  EdgeInsets.only(right: bodeyMargin),
+            child: TitleBlog(
+              bodyMargin: bodeyMargin,
+              themeData: themeData,
+              imageIcon: Assets.icons.voice.provider(),
+              matne: MyStrigs.viewHotestPodcast,
+            ),
+          ),
+
+          ListViewPodCastList(
+            size: size,
+            bodyMargin: bodeyMargin,
+            themeData: themeData,
+          ),
+          SizedBox(height: 50),
+        ],
+      ),
     );
   }
 }
+
 
 class ListViewBlogList extends StatelessWidget {
   const ListViewBlogList({

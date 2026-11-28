@@ -10,6 +10,7 @@
 analyzer:
   errors:
     file_names: ignore
+    must_be_immutable: ignore
   exclude:
     - build/**
     - android/**

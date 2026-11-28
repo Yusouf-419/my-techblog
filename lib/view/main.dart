@@ -5,22 +5,25 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:techblog/view/SplashScreen.dart';
 import 'package:techblog/my-colors.dart';
 import 'package:flutter/services.dart';
+//این ارور ها رو چطوری خودم بفهمم و اینکه اگه یه پروژه بزنی نمیشه بعد فلاتر رو اپدیت کنی و دوباره روی اون پروژه کار کنی حتما باید روی فلاتر قبل باشه ورژن قبلی یا نه میشه اپدت کردبدون این ارور ها راه حلش 
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  // WidgetsFlutterBinding.ensureInitialized();
 
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Color(0xFF2196F3),
-      systemNavigationBarColor: Color(0xFF2196F3),
-      systemNavigationBarDividerColor: Color(0xFF2196F3),
+  // SystemChrome.setSystemUIOverlayStyle(
+  //   const SystemUiOverlayStyle(
+  //       systemNavigationBarColor: Colors.white,
+  //     systemNavigationBarIconBrightness: Brightness.dark,
+  //     systemNavigationBarDividerColor: Colors.white,
 
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarIconBrightness: Brightness.light,
+  //     // غیرفعال کردن محدودیت کنتراست
+  //     systemNavigationBarContrastEnforced: false,
+  //     systemStatusBarContrastEnforced: false,
+  //   ),
+  // );
 
-      systemNavigationBarContrastEnforced: false,
-    ),
-  );
+
+
 
   runApp(const MyApp());
 }
@@ -57,6 +60,11 @@ class MyApp extends StatelessWidget {
             fontWeight: FontWeight.bold,
             fontSize: 16,
             color: SolidColors().colorTitle,
+          ),
+          titleMedium: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+            color: SolidColors().primeryColor,
           ),
           bodyMedium: TextStyle(
             fontWeight: FontWeight.w700,

@@ -39,10 +39,6 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/3ecbaa26b35d48dab0dd29c9807b67ef.png
-  AssetGenImage get a3ecbaa26b35d48dab0dd29c9807b67ef =>
-      const AssetGenImage('assets/images/3ecbaa26b35d48dab0dd29c9807b67ef.png');
-
   /// File path: assets/images/Mapping-Metaverse02.png
   AssetGenImage get mappingMetaverse02 =>
       const AssetGenImage('assets/images/Mapping-Metaverse02.png');
@@ -67,15 +63,19 @@ class $AssetsImagesGen {
   AssetGenImage get shutterstock1982607317 =>
       const AssetGenImage('assets/images/shutterstock_1982607317.png');
 
+  /// File path: assets/images/userimage.png
+  AssetGenImage get userimage =>
+      const AssetGenImage('assets/images/userimage.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
-    a3ecbaa26b35d48dab0dd29c9807b67ef,
     mappingMetaverse02,
     moonrayTheFirstBitcoinMetaverseGameOnStacksRaises35M,
     arze,
     logo,
     posterImage,
     shutterstock1982607317,
+    userimage,
   ];
 }
 

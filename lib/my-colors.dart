@@ -2,8 +2,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 class SolidColors {
   Color primeryColor = Color.fromARGB(255, 68, 4, 87);
+  Color selectButtomNav = Color.fromARGB(255, 195, 0, 255);
   Color colorTitle = Color.fromARGB(255, 40, 107, 184);
   Color textTitle = Color.fromARGB(255, 0, 0, 0);
+  Color menuLineprof = Color.fromARGB(255, 112, 112, 112);
   Color scafolBg = Color.fromARGB(255, 255, 255, 255);
   Color titleText = Color.fromARGB(255, 255, 255, 255);
   Color subTitleText = Color.fromARGB(200, 255, 255, 255);
